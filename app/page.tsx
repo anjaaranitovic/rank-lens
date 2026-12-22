@@ -1,15 +1,8 @@
-import Link from "next/link";
 import AuditForm from "@/components/AuditForm";
 import SiteHeader from "@/components/SiteHeader";
-import { scoreColor } from "@/components/ScoreRing";
-import { recentAudits } from "@/lib/db";
 import { CATEGORIES, CATEGORY_META } from "@/lib/types";
 
-export const dynamic = "force-dynamic";
-
-export default async function Home() {
-  const recent = await recentAudits().catch(() => []);
-
+export default function Home() {
   return (
     <>
       <SiteHeader />
@@ -41,27 +34,6 @@ export default async function Home() {
             ))}
           </div>
         </section>
-
-        {recent.length > 0 && (
-          <section className="mt-16" aria-labelledby="recent-title">
-            <h2 id="recent-title" className="font-serif text-3xl">
-              Recent audits
-            </h2>
-            <ul className="mt-6 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-card">
-              {recent.map((a) => (
-                <li key={a.id}>
-                  <Link href={`/report/${a.id}`} className="flex items-center justify-between gap-4 px-6 py-4 transition hover:bg-paper">
-                    <span className="min-w-0">
-                      <span className="block truncate font-medium">{a.host}</span>
-                      <span className="block truncate font-mono text-xs text-muted">{a.final_url}</span>
-                    </span>
-                    <span className={`font-serif text-3xl ${scoreColor(a.score)}`}>{a.score}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
       </main>
 
       <footer className="border-t border-line py-8 text-center text-sm text-muted">

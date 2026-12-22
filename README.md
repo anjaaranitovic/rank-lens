@@ -1,5 +1,9 @@
 # RankLens — SEO & AEO Website Auditor
 
+**[Live demo →](https://rank-lens-drab.vercel.app/)**
+
+![rank-lens screenshot](rank-lens.jpg)
+
 Enter any URL and get a scored report across **SEO**, **AEO / GEO** (how ready a site is for AI answer
 engines), **technical health** and **social previews**, plus a prioritized "what to fix first" list.
 Every report is saved and gets a shareable link.
